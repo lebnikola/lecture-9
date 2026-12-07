@@ -1,0 +1,14 @@
+# MongoDB для демо: одна команда — docker compose up -d
+# Коллекции из demo_mongosh.js создаст init/init-shop.js (при первом старте, пока data-каталог пуст)
+services:
+  mongo:
+    image: mongo:8
+    container_name: shop-demo-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      - ./init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  mongo-data:

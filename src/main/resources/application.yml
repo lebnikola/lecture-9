@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: shop-demo
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/shop
+
+server:
+  port: 8080
